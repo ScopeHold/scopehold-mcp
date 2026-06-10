@@ -1,0 +1,61 @@
+{
+  "name": "@scopehold/mcp",
+  "version": "0.1.0",
+  "description": "ScopeHold stdio MCP server: scoped, audited secret inventory and resolution for AI coding agents.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "secrets",
+    "credentials",
+    "ai-agents",
+    "claude-code",
+    "cursor",
+    "scopehold"
+  ],
+  "homepage": "https://scopehold.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ScopeHold/scopehold-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ScopeHold/scopehold-mcp/issues"
+  },
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "scopehold-mcp": "./dist/bin/scopehold-mcp.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json && node scripts/mark-bin-executable.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node scripts/test-mcp-server.mjs",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.8.3"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
