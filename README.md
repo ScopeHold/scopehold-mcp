@@ -9,7 +9,17 @@ Your agent gets exactly two tools:
 
 The trust boundary stays with ScopeHold: every call goes through the same API used by the [ScopeHold CLI](https://github.com/ScopeHold/scopehold-cli), so per-agent grants, audit events (including inventory reads), billing limits, and rate limits apply unchanged. This process never stores credentials and never logs resolved values — the smoke test asserts it.
 
-## Quick start
+## Hosted remote server (no install)
+
+Prefer zero setup? ScopeHold operates a hosted remote MCP server with the same two tools, authenticated via OAuth in your browser — no Agent Key in your config, no Node required:
+
+```sh
+claude mcp add --transport http scopehold https://mcp.scopehold.com/mcp
+```
+
+On first use your client opens a browser approval where you name (or re-link) the agent identity and choose the token lifetime; access is revocable any time from the Connected Agents panel in ScopeHold. The local stdio server below remains ideal for runtimes that prefer env-var auth or cannot complete a browser flow.
+
+## Quick start (local stdio server)
 
 You need an Agent Key (`agt_...`), created in ScopeHold when you add an agent to a project.
 
